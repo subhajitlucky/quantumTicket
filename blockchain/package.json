@@ -9,6 +9,8 @@
   "scripts": {
     "test": "npx hardhat test",
     "deploy": "npx hardhat run scripts/deploy.js --network sepolia",
+    "transfer-ownership": "npx hardhat run scripts/transfer-ownership.js --network sepolia",
+    "seed": "npx hardhat run scripts/seed-demo-events.js --network sepolia",
     "compile": "npx hardhat compile"
   },
   "keywords": [],

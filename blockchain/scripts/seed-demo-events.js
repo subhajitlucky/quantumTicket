@@ -1,4 +1,5 @@
 const { ethers } = require("hardhat");
+const { assertDeployNetwork } = require("./network-policy");
 
 const DAY = 24 * 60 * 60;
 
@@ -30,6 +31,13 @@ const DEMO_EVENTS = [
 ];
 
 async function main() {
+  const decision = await assertDeployNetwork(ethers.provider, {
+    operation: "demo event seeding"
+  });
+  if (decision.warning) {
+    console.warn(`SECURITY WARNING: ${decision.warning}`);
+  }
+
   const [organizer] = await ethers.getSigners();
   const contractAddress = process.env.CONTRACT_ADDRESS;
   if (!contractAddress) {
@@ -39,6 +47,7 @@ async function main() {
   const quantumTicket = await ethers.getContractAt("QuantumTicket", contractAddress, organizer);
   const now = Math.floor(Date.now() / 1000);
 
+  console.log(`Network chain ID: ${decision.chainId.toString()}`);
   console.log(`Seeding ${DEMO_EVENTS.length} demo events on ${contractAddress}`);
   console.log(`Organizer: ${organizer.address}\n`);
 

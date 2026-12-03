@@ -13,6 +13,9 @@ module.exports = {
     },
   },
   networks: {
+    // Mainnet is intentionally not configured. The deploy, seed, and
+    // transfer-ownership scripts also refuse chain 1 unless both
+    // ALLOW_MAINNET_DEPLOY and MAINNET_DEPLOY_ACK are set explicitly.
     hardhat: {
       // Use Hardhat's built-in network for testing
     },

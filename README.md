@@ -67,6 +67,9 @@ npm run dev
 PRIVATE_KEY=your-private-key-here
 SEPOLIA_RPC_URL=https://your-sepolia-provider.example
 ETHERSCAN_API_KEY=your-etherscan-api-key
+ALLOWED_DEPLOY_CHAIN_IDS=11155111,31337
+CONTRACT_ADDRESS=0xYourSepoliaQuantumTicketAddress
+NEW_OWNER=0xYourMultisigOrHardwareWalletAddress
 ```
 
 **Frontend (.env)**
@@ -215,10 +218,20 @@ npm run build
 1. **Deploy to Sepolia Testnet:**
 ```bash
 cd blockchain
-npx hardhat run scripts/deploy.js --network sepolia
+npm run deploy
 ```
 
-2. **Update Frontend:**
+2. **Transfer ownership to a multisig or hardware wallet:**
+```bash
+CONTRACT_ADDRESS=0x... \
+NEW_OWNER=0xYourMultisigOrHardwareWalletAddress \
+npm run transfer-ownership
+```
+The deployer key becomes the contract owner and is a hot secp256k1 key. Do not
+leave ownership on a burner. Mainnet is blocked by default; see
+`blockchain/README.md` for the deployment network policy.
+
+3. **Update Frontend:**
    - Add deployed contract address to `frontend/.env`
    - Set `VITE_CONTRACT_ADDRESS=0x...`
 
